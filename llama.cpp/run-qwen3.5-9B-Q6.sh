@@ -1,6 +1,8 @@
 #!/bin/bash
 
-# Execute native backend server with Qwen 3.5 9B (UD-Q6_K_XL Quant)
+# Qwen 3.5 9B (Unsloth UD-Q6_K_XL) – llama.cpp server
+# Sampler profile: non-thinking, agentic coding (Qwen/Unsloth recommended values)
+
 ./llama.cpp/build/bin/llama-server \
   --model llms/Qwen3.5-9B-UD-Q6_K_XL.gguf \
   --alias qwen9b \
@@ -13,7 +15,10 @@
   --cache-type-v q8_0 \
   --flash-attn on \
   --parallel 1 \
-  --min-p 0.05 \
-  --dry-multiplier 0.8 \
-  --dry-base 2.0 \
+  --temp 0.6 \
+  --top-p 0.95 \
+  --top-k 20 \
+  --min-p 0.0 \
+  --presence-penalty 0.0 \
+  --repeat-penalty 1.0 \
   --jinja
